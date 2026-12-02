@@ -73,7 +73,9 @@ See [EXAMPLES.md](./EXAMPLES.md) for detailed examples and use cases.
 
 ```bash
 npm ci
-npm test                 # runs test.ts against a fixture in test_directories
+npm test                 # Vitest: every case in test_directories is asserted valid/invalid
+npm run test:coverage    # same, with a coverage report
+npm run test:e2e         # builds, then runs the CLI against the projects in demo/
 npm run build            # compiles to bin/ (committed: rebuild and commit it with source changes)
 node bin/index.js .      # dirlint checks its own repo
 ```

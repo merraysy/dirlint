@@ -23,6 +23,9 @@ jobs:
       - run: npm run build
       - name: Committed bin/ matches the source
         run: git diff --exit-code -- bin
-      - run: npm test
+      - name: Unit tests (fixtures) with coverage
+        run: npm run test:coverage
+      - name: End-to-end tests (built CLI on demo projects)
+        run: npm run test:e2e
       - name: dirlint checks its own repo
         run: node bin/index.js .

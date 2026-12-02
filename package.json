@@ -14,7 +14,9 @@
   },
   "scripts": {
     "start": "ts-node index.ts",
-    "test": "ts-node test.ts",
+    "test": "vitest run tests/fixtures.test.ts",
+    "test:coverage": "vitest run tests/fixtures.test.ts --coverage",
+    "test:e2e": "npm run build && vitest run tests/e2e.test.ts",
     "build": "tsc -p . --outDir bin",
     "g:examples": "ts-node generate_examples_file.ts",
     "prepublishOnly": "npm run build",
@@ -47,8 +49,10 @@
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
+    "@vitest/coverage-v8": "^4.1.12",
     "@yanneman/validate_directory_structure": "^1.1.1",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   }
 }
