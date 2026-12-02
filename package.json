@@ -6,11 +6,15 @@
   "directories": {
     "example": "examples"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "bin": {
     "dirlint": "bin/index.js"
   },
   "scripts": {
     "start": "ts-node index.ts",
+    "test": "ts-node test.ts",
     "build": "tsc -p . --outDir bin",
     "g:examples": "ts-node generate_examples_file.ts",
     "prepublishOnly": "npm run build",
@@ -44,6 +48,7 @@
   "devDependencies": {
     "@types/node": "^24.10.0",
     "@yanneman/validate_directory_structure": "^1.1.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }
 }
