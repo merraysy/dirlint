@@ -69,6 +69,17 @@ required_directories:
 
 See [EXAMPLES.md](./EXAMPLES.md) for detailed examples and use cases.
 
+## Development
+
+```bash
+npm ci
+npm test                 # runs test.ts against a fixture in test_directories
+npm run build            # compiles to bin/ (committed: rebuild and commit it with source changes)
+node bin/index.js .      # dirlint checks its own repo
+```
+
+The root `.dirrules.yaml` lists every allowed root entry, so a new root file or folder must be added there (`?name` / `/?name` for optional ones).
+
 ## License
 
 ISC
